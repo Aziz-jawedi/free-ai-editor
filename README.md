@@ -1,6 +1,6 @@
 # Free AI Video Editor: a free skill by MR geez ai
 
-Give it your raw video. It cuts the silences, the "um"s and your retakes, adds jump-cut zooms, word-synced captions, big callouts for prices and steps, sound effects, and sets YouTube loudness (-14 LUFS). No subscription, no paid API: it runs on your computer with ffmpeg and faster-whisper.
+Give it your raw video. It cuts the silences, the "um"s and your retakes, adds jump-cut zooms, word-synced captions, big callouts for prices and steps, sound effects, sets YouTube loudness (-14 LUFS), and can make a vertical 9:16 Short (blurred background or center crop). No subscription, no paid API: it runs on your computer with ffmpeg and faster-whisper.
 
 ## Install
 **OpenCode (free):** unzip this folder into `~/.config/opencode/skills/free-ai-editor` (Windows: `C:\Users\<you>\.config\opencode\skills\free-ai-editor`), restart OpenCode, and say: "edit my video with the free-ai-editor skill".

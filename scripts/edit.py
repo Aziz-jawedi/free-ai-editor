@@ -217,12 +217,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("input"); ap.add_argument("--out"); ap.add_argument("--style", default="bold", choices=list(STYLES))
     ap.add_argument("--no-captions", action="store_true"); ap.add_argument("--no-zoom", action="store_true")
+    ap.add_argument("--vertical", action="store_true", help="make a 9:16 Short (1080x1920)")
+    ap.add_argument("--vertical-mode", default="blur", choices=["blur", "crop"], help="blur: whole frame over a blurred fill (best for screen recordings); crop: center crop")
     ap.add_argument("--no-sfx", action="store_true"); ap.add_argument("--max-gap", type=float, default=0.35)
     ap.add_argument("--keep-gap", type=float, default=0.15); ap.add_argument("--model", default="small")
     ap.add_argument("--language", default=None); ap.add_argument("--plan-only", action="store_true")
     a = ap.parse_args()
     src = os.path.abspath(a.input); out = os.path.abspath(a.out or os.path.splitext(src)[0] + "_edited.mp4")
     tmp = os.path.splitext(out)[0] + "_work"; os.makedirs(tmp, exist_ok=True)
+    if a.vertical:  # a 9:16 Short: crop the middle of the frame first, then edit that
+        vsrc = os.path.join(tmp, "vertical_src.mp4")
+        vf = ("crop=ih*9/16:ih,scale=1080:1920,setsar=1" if a.vertical_mode == "crop" else  # blur keeps the whole frame visible
+              "split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2[bg];"
+              "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1")
+        run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", src, "-filter_complex" if a.vertical_mode == "blur" else "-vf", vf,
+             "-c:v", "libx264", "-crf", "18", "-c:a", "copy", vsrc])
+        src = vsrc
     W, H, dur = probe(src)
     print(f"[1/4] Listening to the video ({dur:.0f} s)...", flush=True)
     segs = transcribe(src, a.model, a.language)

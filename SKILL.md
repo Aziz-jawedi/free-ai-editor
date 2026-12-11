@@ -21,10 +21,11 @@ The first edit downloads the speech model (about 480 MB, once).
 5. Sound effects (whoosh on zooms, pop on prices): yes or no?
 6. Language of the video (en, fr, es, hi, ar…)?
 7. How tight? **normal** (pauses over 0.35 s are shortened) or **tight** (over 0.25 s)?
+8. Format: **normal** (same as the video) or **vertical Short** (9:16)? For a Short: **blur** (the whole frame over a blurred fill, best for screen recordings) or **crop** (center crop, best for a face)?
 
 ## 3. Run it
 ```
-python <skill folder>/scripts/edit.py "<video>" --style bold --language en [--no-captions] [--no-zoom] [--no-sfx] [--max-gap 0.25]
+python <skill folder>/scripts/edit.py "<video>" --style bold --language en [--no-captions] [--no-zoom] [--no-sfx] [--max-gap 0.25] [--vertical [--vertical-mode blur|crop]]
 ```
 It prints 4 steps and a report: original length, edited length, seconds removed, number of cuts, and the retakes it removed.
 To show the plan without rendering: add `--plan-only`.
