@@ -9,6 +9,18 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SFX = os.path.join(HERE, "..", "sfx")
+
+
+def ensure_sfx():
+    """Write the built-in sound effects to sfx/ the first time (they ship inside sfx_data.py)."""
+    import base64
+    sys.path.insert(0, HERE)
+    from sfx_data import SOUNDS
+    os.makedirs(SFX, exist_ok=True)
+    for name, b64 in SOUNDS.items():
+        p = os.path.join(SFX, name)
+        if not os.path.exists(p):
+            open(p, "wb").write(base64.b64decode(b64))
 FILLERS = {"um", "uh", "erm", "uhm", "hmm", "ah"}
 STYLES = {  # caption look: font size, main color, key-word box color (ASS colors are &HBBGGRR)
     "bold": dict(size=78, color="&H00FFFFFF", key="&H00303BFF", outline=6),
@@ -229,6 +241,7 @@ def main():
         ass = os.path.join(tmp, "captions.ass"); callouts = captions_ass(words, spans, W, H, a.style, ass)
     sfx = []
     if not a.no_sfx:
+        ensure_sfx()
         acc = 0.0
         for i, (s0, s1) in enumerate(spans):
             if a.no_zoom is False and i % 3 == 1 and acc > 0.5:
